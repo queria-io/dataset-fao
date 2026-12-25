@@ -1,0 +1,75 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: fao
+title:
+  ja: 国連食糧農業機関（FAO）の農産物統計
+  en: FAO statistics on agricultural production, prices and trade
+description:
+  ja: |-
+    世界の国ごとの、農作物と畜産物の生産量・収穫面積・生産者価格・輸出入です。どの国も同じ品目コードなので、国どうしを比べられます。
+
+    出典は国連食糧農業機関（FAO）の FAOSTAT です。CC BY 4.0 に FAO の統計データベースの利用条件が加わり、企業・製品・サービスの宣伝には使えません。FAO が特定の企業や製品を推奨しているように見せることもできません。引用するときは「FAO. [最後に更新された年]. FAOSTAT: [統計の名前]. [Accessed on [日付]]. [URL] Licence: CC-BY-4.0.」と書きます。列の名前と表の形を変え、頭数と金額の単位をそろえています。FAO はこのデータセットの作成に関わっていません。
+  en: |-
+    Production, area harvested, producer prices, imports and exports of crops and livestock products for countries around the world. Every country uses the same item codes, so countries can be compared.
+
+    The source is FAOSTAT, by the Food and Agriculture Organization of the United Nations (FAO). The license is CC BY 4.0 with FAO's Statistical Database Terms of Use, which do not allow use in the promotion of a company, product or service, or any suggestion that FAO endorses one. Cite as "FAO. [Year of last update]. FAOSTAT: [Name of dataset]. [Accessed on [date]]. [URL] Licence: CC-BY-4.0." Columns are renamed, tables are reshaped, and units of animal numbers and values are unified. FAO did not take part in making this dataset.
+topics:
+  - 国際比較
+  - 海外
+  - 農業
+  - 農産物
+  - 野菜
+  - 果物
+  - 穀物
+  - 畜産
+  - 食料
+  - 生産者価格
+  - 貿易
+  - FAO
+  - FAOSTAT
+language: en
+spatial_coverage: ["001"]
+
+licenses:
+  - id: cc-by-4.0-fao-terms
+    title: Creative Commons Attribution 4.0 International, with the FAO Statistical Database Terms of Use
+    url: https://www.fao.org/contact-us/terms/db-terms-of-use
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: production
+    title: "FAOSTAT: Production: Crops and livestock products"
+    url: https://www.fao.org/faostat/en/#data/QCL
+  - id: producer-prices
+    title: "FAOSTAT: Prices: Producer Prices"
+    url: https://www.fao.org/faostat/en/#data/PP
+  - id: trade
+    title: "FAOSTAT: Trade: Crops and livestock products"
+    url: https://www.fao.org/faostat/en/#data/TCL
+  - id: fishstat-countries
+    title: "FishStat: Global capture production (country list)"
+    url: https://www.fao.org/fishery/en/collection/capture
+
+contributors:
+  - id: fao
+    title: Food and Agriculture Organization of the United Nations
+    url: https://www.fao.org/
+    roles: [rightsHolder]
+
+update_frequency: yearly
+schemas:
+  - name: agriculture
+    title:
+      ja: 農産物
+      en: Agriculture
+    description:
+      ja: 農作物と畜産物の生産・生産者価格・輸出入
+      en: Production, producer prices and trade of crops and livestock products
+  - name: code
+    title:
+      ja: コードの一覧
+      en: Code lists
+    description:
+      ja: 国・地域、品目、収録した統計の一覧
+      en: Lists of countries and areas, items, and statistics included

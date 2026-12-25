@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 品目の一覧
+  en: Items
+description:
+  ja: |-
+    FAO の統計に出てくる農産物・畜産物・加工品の一覧です。1 行が 1 品目です。
+
+    - item_code は、生産・価格・貿易のどのテーブルでも同じ品目を指します
+    - is_aggregate が true の行は、穀物や野菜などをまとめた合計です
+  en: |-
+    Crops, livestock products and processed products in the FAO statistics. One row is one item.
+
+    - item_code identifies the same item in the production, price and trade tables
+    - Rows where is_aggregate is true add up several items, such as cereals or vegetables
+primary_key:
+- item_code
+sources:
+- production
+- producer-prices
+- trade
+columns:
+- name: item_code
+  title:
+    ja: 品目コード
+    en: Item code
+  description:
+    ja: FAO の品目番号。キャベツは 358
+    en: FAO item number. Cabbages are 358
+  dimension: categorical
+- name: item_name
+  title:
+    ja: 品目
+    en: Item
+  description:
+    ja: 英語の名前
+    en: Name in English
+  dimension: categorical
+- name: cpc_code
+  title:
+    ja: CPC コード
+    en: CPC code
+  description:
+    ja: 国連の中央生産物分類（CPC）のコード。合計は空
+    en: Central Product Classification code. Empty for aggregates
+- name: is_aggregate
+  title:
+    ja: 合計か
+    en: Is an aggregate
+  description:
+    ja: 複数の品目の合計なら true
+    en: True when the item adds up several items
+- name: has_production
+  title:
+    ja: 生産の値があるか
+    en: Has production data
+- name: has_producer_prices
+  title:
+    ja: 生産者価格があるか
+    en: Has producer prices
+- name: has_trade
+  title:
+    ja: 貿易の値があるか
+    en: Has trade data

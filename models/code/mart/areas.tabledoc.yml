@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国・地域の一覧
+  en: Countries and areas
+description:
+  ja: FAO の統計に出てくる国・地域と、世界・地域などの合計の一覧です。1 行が 1 つの国・地域か合計です。
+  en: Countries and areas in the FAO statistics, and aggregates such as the world and regions. One row is one country, area or aggregate.
+primary_key:
+- area_code
+sources:
+- production
+- producer-prices
+- trade
+- fishstat-countries
+columns:
+- name: area_code
+  title:
+    ja: FAO の国コード
+    en: FAO area code
+  description:
+    ja: FAO の国・地域の番号。日本は 110
+    en: FAO number of the country or area. Japan is 110
+  dimension: categorical
+- name: area_name
+  title:
+    ja: 国・地域
+    en: Country or area
+  description:
+    ja: 英語の名前
+    en: Name in English
+  dimension: categorical
+- name: area_type
+  title:
+    ja: 国か合計か
+    en: Country or aggregate
+  description:
+    ja: country は国・地域、former_country はソ連など今は無い国、aggregate は世界・地域などの合計
+    en: country, former_country (such as the USSR) or aggregate (the world, regions and other groups)
+  dimension: categorical
+- name: country_code
+  title:
+    ja: 国コード
+    en: Country code
+  description:
+    ja: ISO 3166-1 alpha-3 の 3 文字コード。合計と一部の今は無い国は空
+    en: ISO 3166-1 alpha-3 code. Empty for aggregates and some former countries
+  dimension: categorical
+  entity: country
+- name: iso2_code
+  title:
+    ja: 国コード 2 文字
+    en: Two-letter country code
+  description:
+    ja: ISO 3166-1 alpha-2 の 2 文字コード。合計と一部の今は無い国は空
+    en: ISO 3166-1 alpha-2 code. Empty for aggregates and some former countries
+  dimension: categorical
+  entity: country
+- name: m49_code
+  title:
+    ja: M49 コード
+    en: M49 code
+  description:
+    ja: 国連の国・地域の番号。合計の一部は FAO が独自に付けた番号
+    en: UN number of the country or area. Some aggregates have numbers assigned by FAO
+- name: continent_name
+  title:
+    ja: 大陸
+    en: Continent
+  description:
+    ja: 英語の名前。合計とソ連は空
+    en: Name in English. Empty for aggregates and the USSR
+  dimension: categorical
+- name: region_name
+  title:
+    ja: 地域
+    en: Region
+  description:
+    ja: 東アジアなど。英語の名前。合計とソ連は空
+    en: Such as Eastern Asia. Name in English. Empty for aggregates and the USSR
+  dimension: categorical
