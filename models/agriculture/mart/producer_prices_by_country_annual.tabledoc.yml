@@ -1,0 +1,135 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国別の農産物の生産者価格
+  en: Producer prices by country, annual
+description:
+  ja: |-
+    農家が最初に売るときに受け取る価格と、その指数です。1 行が 1 品目の 1 国の 1 年です。
+
+    - 国どうしを比べるときは price_usd_per_t、1 つの国の動きを見るときは price_slc_per_t か price_index を使います
+    - price_lcu_per_t はその年の通貨のままです。通貨が変わった国では、前後の年を比べられません
+    - 指数だけがある年と品目があり、その行の価格は空です
+  en: |-
+    Prices that farmers receive at the first point of sale, and their index. One row is one item, one country and one year.
+
+    - Use price_usd_per_t to compare countries, and price_slc_per_t or price_index to follow one country over time
+    - price_lcu_per_t is in the currency of that year. Years before and after a change of currency cannot be compared
+    - Some years and items have only the index. Their prices are empty
+primary_key:
+- item_code
+- area_code
+- year
+sources:
+- producer-prices
+- fishstat-countries
+columns:
+- name: item_code
+  title:
+    ja: 品目コード
+    en: Item code
+  description:
+    ja: FAO の品目番号。キャベツは 358
+    en: FAO item number. Cabbages are 358
+  dimension: categorical
+- name: item_name
+  title:
+    ja: 品目
+    en: Item
+  description:
+    ja: 英語の名前
+    en: Name in English
+  dimension: categorical
+- name: area_code
+  title:
+    ja: FAO の国コード
+    en: FAO area code
+  description:
+    ja: FAO の国・地域の番号。日本は 110
+    en: FAO number of the country or area. Japan is 110
+  dimension: categorical
+- name: area_name
+  title:
+    ja: 国・地域
+    en: Country or area
+  description:
+    ja: 英語の名前
+    en: Name in English
+  dimension: categorical
+- name: area_type
+  title:
+    ja: 国か合計か
+    en: Country or aggregate
+  description:
+    ja: country は国・地域、former_country はソ連など今は無い国、aggregate は世界・地域などの合計
+    en: country, former_country (such as the USSR) or aggregate (the world, regions and other groups)
+  dimension: categorical
+- name: country_code
+  title:
+    ja: 国コード
+    en: Country code
+  description:
+    ja: ISO 3166-1 alpha-3 の 3 文字コード。合計と一部の今は無い国は空
+    en: ISO 3166-1 alpha-3 code. Empty for aggregates and some former countries
+  dimension: categorical
+  entity: country
+- name: iso2_code
+  title:
+    ja: 国コード 2 文字
+    en: Two-letter country code
+  description:
+    ja: ISO 3166-1 alpha-2 の 2 文字コード。合計と一部の今は無い国は空
+    en: ISO 3166-1 alpha-2 code. Empty for aggregates and some former countries
+  dimension: categorical
+  entity: country
+- name: year
+  title:
+    ja: 年
+    en: Year
+- name: price_usd_per_t
+  title:
+    ja: 米ドルの価格
+    en: Price in US dollars
+  description:
+    ja: 1 トンあたり米ドル
+    en: US dollars per tonne
+- name: price_lcu_per_t
+  title:
+    ja: 自国通貨の価格
+    en: Price in local currency
+  description:
+    ja: 1 トンあたり。その年の自国通貨
+    en: Per tonne, in the local currency of that year
+- name: price_slc_per_t
+  title:
+    ja: 今の通貨にそろえた価格
+    en: Price in standardized currency
+  description:
+    ja: 1 トンあたり。全部の年を 1 つの通貨（ふつうは最新の年の通貨）にそろえた値
+    en: Per tonne, with all years in one currency, normally that of the most recent year
+- name: price_index
+  title:
+    ja: 生産者価格指数
+    en: Producer price index
+  description:
+    ja: 2014〜2016 年の平均が 100
+    en: 2014-2016 average = 100
+- name: price_status
+  title:
+    ja: 価格の種類
+    en: Price status
+  description:
+    ja: official は公式の値、estimated は推計、imputed は補完、external はほかの機関の値、series_break は前の年とつながらない値
+    en: official, estimated, imputed (filled in by FAO), external (from another organization) or series_break (not comparable with earlier years)
+  dimension: categorical
+- name: price_index_status
+  title:
+    ja: 指数の種類
+    en: Index status
+  description:
+    ja: official・estimated・imputed のどれか。ほとんどが estimated
+    en: official, estimated or imputed. Almost all are estimated
+  dimension: categorical
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL

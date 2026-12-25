@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 収録した統計と更新日
+  en: Statistics included and their update dates
+description:
+  ja: |-
+    このデータセットに入っている FAO の統計と、FAO が最後に更新した日です。1 行が 1 つの統計です。
+
+    - 引用に書く更新の年は updated_date で確かめられます
+  en: |-
+    FAO statistics in this dataset and the date FAO last updated them. One row is one statistic.
+
+    - updated_date gives the year of last update to write in a citation
+primary_key:
+- domain_code
+sources:
+- production
+- producer-prices
+- trade
+columns:
+- name: domain_code
+  title:
+    ja: 統計のコード
+    en: Domain code
+  description:
+    ja: QCL は生産、PP は生産者価格、TCL は貿易
+    en: QCL is production, PP is producer prices and TCL is trade
+- name: domain_name
+  title:
+    ja: 統計の名前
+    en: Domain name
+  description:
+    ja: FAO の英語の名前
+    en: Name used by FAO
+- name: updated_date
+  title:
+    ja: FAO の更新日
+    en: Date updated by FAO
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
