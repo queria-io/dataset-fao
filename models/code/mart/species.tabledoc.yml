@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 魚種の一覧
+  en: Aquatic species
+description:
+  ja: |-
+    FAO の漁業統計の魚種の一覧です。1 行が 1 つの魚種か、属・科などのまとまりです。
+
+    - 名前は英語だけです。日本語の魚の名前から探すときは、学名で調べるのが確実です
+    - 生産量のある魚種は has_production が true です
+  en: |-
+    Species in the FAO fishery statistics. One row is one species, or a genus, family or other group.
+
+    - Names are in English. The scientific name is the surest way to look up a species
+    - has_production is true for species with production data
+primary_key:
+- species_code
+sources:
+- fish-production
+columns:
+- name: species_code
+  title:
+    ja: 魚種コード
+    en: Species code
+  description:
+    ja: FAO の 3 文字コード（ASFIS）。さんまは SAP
+    en: FAO 3-alpha code (ASFIS). Pacific saury is SAP
+  dimension: categorical
+- name: species_name
+  title:
+    ja: 魚種
+    en: Species
+  description:
+    ja: 英語の名前。英語の名前が無い魚種は空
+    en: Name in English. Empty for species with no English name
+  dimension: categorical
+- name: scientific_name
+  title:
+    ja: 学名
+    en: Scientific name
+  description:
+    ja: 種か、属・科などのまとまりの名前
+    en: Name of the species, or of the genus, family or other group
+  dimension: categorical
+- name: species_group
+  title:
+    ja: 魚種の分類
+    en: Species group
+  description:
+    ja: FAO の国際標準分類（ISSCAAP）の名前。いか・たこ類、かれい・ひらめ類など
+    en: Group of the FAO classification ISSCAAP, such as squids, cuttlefishes, octopuses
+  dimension: categorical
+- name: yearbook_group
+  title:
+    ja: 年報の区分
+    en: Yearbook group
+  description:
+    ja: aquatic_animal は魚・貝・えびなど、algae は藻類、other はくじら・わに・真珠・さんごなど。FAO の年報の「水産動物」は aquatic_animal だけの合計
+    en: aquatic_animal (fish, shellfish and others), algae, or other (whales, crocodiles, pearls, corals and others). Totals of aquatic animals in the FAO yearbook add up aquatic_animal only
+  dimension: categorical
+- name: cpc_class_name
+  title:
+    ja: CPC の分類
+    en: CPC class
+  description:
+    ja: 国連の中央生産物分類（CPC）の名前
+    en: Name of the Central Product Classification class
+- name: has_production
+  title:
+    ja: 生産量があるか
+    en: Has production data

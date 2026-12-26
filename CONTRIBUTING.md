@@ -13,11 +13,15 @@ uv run python -c "import main; main.fetch()"
 uv run dbt build --profiles-dir ci
 ```
 
-毎週水曜に、FAOSTAT の一括ダウンロードの 3 ファイル（圧縮で約 310MB、展開すると約 3.2GB）から全期間を作り直します。1 件でも取得できないときは止まり、公開中のデータが残ります。
+毎週水曜に、FAOSTAT の一括ダウンロードの 4 ファイル（圧縮で約 330MB、展開すると約 3.5GB）と FishStat の 2 ファイル（圧縮で約 9MB）から全期間を作り直します。1 件でも取得できないときは止まり、公開中のデータが残ります。
 
 ## 国の ISO コード
 
-FAOSTAT の一括ダウンロードには ISO のコードが無いので、FishStat の国の一覧と M49 コードで対応させます。国が増えて `tests/country_codes.sql` が止まったら、`pipelines/fishstat.py` の URL を新しいバージョンに変えます。
+FAOSTAT の一括ダウンロードには ISO のコードが無いので、FishStat の国の一覧と M49 コードで対応させます。対応しない国が増えると `tests/country_codes.sql` が止まります。
+
+## FishStat の新しいバージョン
+
+FishStat は毎年 3 月ごろに `GlobalProduction_2026.1.0.zip` のような名前で公開されます。一覧が無いので、`pipelines/fishstat.py` が今年と前の年の番号を新しい順に試し、最初に見つかったものを使います。
 
 ## 統計を追加する
 

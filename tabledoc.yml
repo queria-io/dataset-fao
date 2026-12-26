@@ -1,17 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: fao
 title:
-  ja: 国連食糧農業機関（FAO）の農産物統計
-  en: FAO statistics on agricultural production, prices and trade
+  ja: 国連食糧農業機関（FAO）の農林水産物統計
+  en: FAO statistics on agriculture, fisheries and forestry
 description:
   ja: |-
-    世界の国ごとの、農作物と畜産物の生産量・収穫面積・生産者価格・輸出入です。どの国も同じ品目コードなので、国どうしを比べられます。
+    世界の国ごとの、農作物と畜産物の生産量・収穫面積・生産者価格・輸出入、魚種別の漁獲量と養殖の生産量、木材と紙の生産量・輸出入です。どの国も同じ品目コードなので、国どうしを比べられます。
 
-    出典は国連食糧農業機関（FAO）の FAOSTAT です。CC BY 4.0 に FAO の統計データベースの利用条件が加わり、企業・製品・サービスの宣伝には使えません。FAO が特定の企業や製品を推奨しているように見せることもできません。引用するときは「FAO. [最後に更新された年]. FAOSTAT: [統計の名前]. [Accessed on [日付]]. [URL] Licence: CC-BY-4.0.」と書きます。列の名前と表の形を変え、頭数と金額の単位をそろえています。FAO はこのデータセットの作成に関わっていません。
+    出典は国連食糧農業機関（FAO）の FAOSTAT と FishStat です。CC BY 4.0 に FAO の統計データベースの利用条件が加わり、企業・製品・サービスの宣伝には使えません。FAO が特定の企業や製品を推奨しているように見せることもできません。引用するときは「FAO. [最後に更新された年]. FAOSTAT: [統計の名前]. [Accessed on [日付]]. [URL] Licence: CC-BY-4.0.」と書きます。漁業は FAOSTAT の代わりに FishStat と書きます。列の名前と表の形を変え、頭数と金額の単位をそろえ、FishStat で公表されていない値を空にしています。FAO はこのデータセットの作成に関わっていません。
   en: |-
-    Production, area harvested, producer prices, imports and exports of crops and livestock products for countries around the world. Every country uses the same item codes, so countries can be compared.
+    Production, area harvested, producer prices, imports and exports of crops and livestock products, capture and aquaculture production by species, and production and trade of wood and paper for countries around the world. Every country uses the same item codes, so countries can be compared.
 
-    The source is FAOSTAT, by the Food and Agriculture Organization of the United Nations (FAO). The license is CC BY 4.0 with FAO's Statistical Database Terms of Use, which do not allow use in the promotion of a company, product or service, or any suggestion that FAO endorses one. Cite as "FAO. [Year of last update]. FAOSTAT: [Name of dataset]. [Accessed on [date]]. [URL] Licence: CC-BY-4.0." Columns are renamed, tables are reshaped, and units of animal numbers and values are unified. FAO did not take part in making this dataset.
+    The sources are FAOSTAT and FishStat, by the Food and Agriculture Organization of the United Nations (FAO). The license is CC BY 4.0 with FAO's Statistical Database Terms of Use, which do not allow use in the promotion of a company, product or service, or any suggestion that FAO endorses one. Cite as "FAO. [Year of last update]. FAOSTAT: [Name of dataset]. [Accessed on [date]]. [URL] Licence: CC-BY-4.0." For fisheries, write FishStat instead of FAOSTAT. Columns are renamed, tables are reshaped, and units of animal numbers and values are unified, and values not published in FishStat are left empty. FAO did not take part in making this dataset.
 topics:
   - 国際比較
   - 海外
@@ -22,10 +22,18 @@ topics:
   - 穀物
   - 畜産
   - 食料
+  - 漁業
+  - 養殖
+  - 水産物
+  - 魚
+  - 林業
+  - 木材
+  - 紙
   - 生産者価格
   - 貿易
   - FAO
   - FAOSTAT
+  - FishStat
 language: en
 spatial_coverage: ["001"]
 
@@ -47,9 +55,15 @@ sources:
   - id: trade
     title: "FAOSTAT: Trade: Crops and livestock products"
     url: https://www.fao.org/faostat/en/#data/TCL
-  - id: fishstat-countries
-    title: "FishStat: Global capture production (country list)"
-    url: https://www.fao.org/fishery/en/collection/capture
+  - id: forestry
+    title: "FAOSTAT: Forestry: Forestry Production and Trade"
+    url: https://www.fao.org/faostat/en/#data/FO
+  - id: fish-production
+    title: "FishStat: Global production by production source"
+    url: https://www.fao.org/fishery/en/collection/global_production
+  - id: aquaculture-value
+    title: "FishStat: Global aquaculture production"
+    url: https://www.fao.org/fishery/en/collection/aquaculture
 
 contributors:
   - id: fao
@@ -66,10 +80,24 @@ schemas:
     description:
       ja: 農作物と畜産物の生産・生産者価格・輸出入
       en: Production, producer prices and trade of crops and livestock products
+  - name: fisheries
+    title:
+      ja: 漁業・養殖業
+      en: Fisheries and aquaculture
+    description:
+      ja: 魚種別の漁獲量と、養殖の生産量・生産額
+      en: Capture production, and quantity and value of aquaculture production, by species
+  - name: forestry
+    title:
+      ja: 林業
+      en: Forestry
+    description:
+      ja: 丸太・製材・木質パネル・木炭・パルプ・紙の生産量と輸出入
+      en: Production and trade of roundwood, sawnwood, wood-based panels, charcoal, pulp and paper
   - name: code
     title:
       ja: コードの一覧
       en: Code lists
     description:
-      ja: 国・地域、品目、収録した統計の一覧
-      en: Lists of countries and areas, items, and statistics included
+      ja: 国・地域、品目、魚種、水域、収録した統計の一覧
+      en: Lists of countries and areas, items, aquatic species, fishing areas and statistics included

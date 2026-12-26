@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 水域の一覧
+  en: Fishing areas
+description:
+  ja: FAO が漁業統計に使う主要漁区の一覧です。1 行が 1 つの海面か内水面の水域です。
+  en: FAO major fishing areas used in fishery statistics. One row is one marine or inland area.
+primary_key:
+- water_area_code
+sources:
+- fish-production
+columns:
+- name: water_area_code
+  title:
+    ja: 水域コード
+    en: Fishing area code
+  description:
+    ja: FAO の主要漁区の番号。北西太平洋は 61
+    en: FAO major fishing area. Northwest Pacific is 61
+  dimension: categorical
+- name: water_area_name
+  title:
+    ja: 水域
+    en: Fishing area
+  description:
+    ja: 英語の名前
+    en: Name in English
+  dimension: categorical
+- name: ocean_name
+  title:
+    ja: 海
+    en: Ocean
+  description:
+    ja: 英語の名前。内水面と、海を分けていない水域は空
+    en: Name in English. Empty for inland waters and areas not assigned to an ocean
+  dimension: categorical
+- name: is_inland
+  title:
+    ja: 内水面か
+    en: Is inland water

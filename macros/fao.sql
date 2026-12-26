@@ -15,6 +15,21 @@
     end as status
 {% endmacro %}
 
+{# SDMX の印を読める語に変える。林産物と FishStat で使う #}
+{% macro observation_status(flag) %}
+    case {{ flag }}
+        when 'A' then 'official'
+        when 'E' then 'estimated'
+        when 'I' then 'imputed'
+        when 'F' then 'forecast'
+        when 'P' then 'provisional'
+        when 'X' then 'external'
+        when 'N' then 'negligible'
+        when 'Q' then 'suppressed'
+        when 'O' then 'missing'
+    end
+{% endmacro %}
+
 {% macro keys() %}
     "Item Code" as item_code,
     "Item" as item_name,

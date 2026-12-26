@@ -13,3 +13,13 @@ select 'trade', a.n, b.n
 from (select count(*) as n from (select distinct item_code, area_code, year, measure, unit from {{ ref('stg_trade') }})) as a,
     (select count(import_quantity_t) + count(import_quantity_head) + count(import_value_usd) + count(export_quantity_t) + count(export_quantity_head) + count(export_value_usd) as n from {{ ref('trade_by_country_annual') }}) as b
 where a.n <> b.n
+union all
+select 'forestry', a.n, b.n
+from (select count("Value") as n from {{ ref('raw_forestry') }}) as a,
+    (select count(production) + count(import_quantity) + count(export_quantity) + count(import_value_usd) + count(export_value_usd) as n from {{ ref('production_and_trade_by_country_annual') }}) as b
+where a.n <> b.n
+union all
+select 'fisheries', a.n, b.n
+from (select count(value) as n from {{ ref('stg_fish_production') }}) as a,
+    (select count(production_t) + count(production_head) + count(value_usd) as n from {{ ref('production_by_country_annual') }}) as b
+where a.n <> b.n
