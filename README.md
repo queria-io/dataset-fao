@@ -38,10 +38,10 @@
 日本と韓国のキャベツの生産量:
 
 ```sql
-SELECT year, country_code, production_t, production_status
+SELECT year, iso3_code, production_t, production_status
 FROM fao.agriculture.crop_production_by_country_annual
-WHERE item_code = '358' AND country_code IN ('JPN', 'KOR') AND year >= 2012
-ORDER BY year, country_code;
+WHERE item_code = '358' AND iso3_code IN ('JPN', 'KOR') AND year >= 2012
+ORDER BY year, iso3_code;
 ```
 
 同じ品目の生産・価格・輸入を並べる:
