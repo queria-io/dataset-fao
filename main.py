@@ -1,7 +1,7 @@
 """国連食糧農業機関（FAO）の統計のデータパイプライン。
 
-1. faostat: FAOSTAT の一括ダウンロードから CSV を取得する
-2. fishstat: FishStat の国の一覧（ISO の国コードつき）を取得する
+1. faostat: FAOSTAT の一括ダウンロードから、農産物・林産物の CSV を取得する
+2. fishstat: FishStat の漁業・養殖業の生産量と、魚種・水域・国の一覧を取得する
 3. dbt: dbt ビルド
 """
 

@@ -5,6 +5,8 @@ with published as (
     select distinct 'PP', "Area Code", "Area Code (M49)", "Area" from {{ ref('raw_producer_prices') }}
     union all
     select distinct 'TCL', "Area Code", "Area Code (M49)", "Area" from {{ ref('raw_trade') }}
+    union all
+    select distinct 'FO', "Area Code", "Area Code (M49)", "Area" from {{ ref('raw_forestry') }}
 ),
 
 areas as (

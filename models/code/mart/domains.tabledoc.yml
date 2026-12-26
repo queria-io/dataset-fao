@@ -17,14 +17,16 @@ sources:
 - production
 - producer-prices
 - trade
+- forestry
+- fish-production
 columns:
 - name: domain_code
   title:
     ja: 統計のコード
     en: Domain code
   description:
-    ja: QCL は生産、PP は生産者価格、TCL は貿易
-    en: QCL is production, PP is producer prices and TCL is trade
+    ja: QCL は生産、PP は生産者価格、TCL は貿易、FO は林産物、FISHSTAT は漁業と養殖
+    en: QCL is production, PP is producer prices TCL is trade, FO is forestry and FISHSTAT is fisheries and aquaculture
 - name: domain_name
   title:
     ja: 統計の名前

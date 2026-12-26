@@ -23,6 +23,16 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    fisheries:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    forestry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     code:
       raw:
         +materialized: ephemeral

@@ -11,7 +11,8 @@ sources:
 - production
 - producer-prices
 - trade
-- fishstat-countries
+- forestry
+- fish-production
 columns:
 - name: area_code
   title:

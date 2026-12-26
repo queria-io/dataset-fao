@@ -20,7 +20,7 @@ primary_key:
 - month
 sources:
 - producer-prices
-- fishstat-countries
+- fish-production
 columns:
 - name: item_code
   title:

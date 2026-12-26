@@ -4,21 +4,24 @@ title:
   en: Items
 description:
   ja: |-
-    FAO の統計に出てくる農産物・畜産物・加工品の一覧です。1 行が 1 品目です。
+    FAO の統計に出てくる農産物・畜産物・加工品・林産物の一覧です。1 行が 1 品目です。
 
-    - item_code は、生産・価格・貿易のどのテーブルでも同じ品目を指します
-    - is_aggregate が true の行は、穀物や野菜などをまとめた合計です
+    - item_code は、生産・価格・貿易・林産物のどのテーブルでも同じ品目を指します
+    - is_aggregate が true の行は、穀物や野菜などをまとめた合計です。林産物は FAO が印を付けていないので空です
+    - 魚種は code.species にあります
   en: |-
-    Crops, livestock products and processed products in the FAO statistics. One row is one item.
+    Crops, livestock products, processed products and forest products in the FAO statistics. One row is one item.
 
-    - item_code identifies the same item in the production, price and trade tables
-    - Rows where is_aggregate is true add up several items, such as cereals or vegetables
+    - item_code identifies the same item in the production, price, trade and forestry tables
+    - Rows where is_aggregate is true add up several items, such as cereals or vegetables. It is empty for forest products, which FAO does not mark
+    - Aquatic species are in code.species
 primary_key:
 - item_code
 sources:
 - production
 - producer-prices
 - trade
+- forestry
 columns:
 - name: item_code
   title:
@@ -41,15 +44,15 @@ columns:
     ja: CPC コード
     en: CPC code
   description:
-    ja: 国連の中央生産物分類（CPC）のコード。合計は空
-    en: Central Product Classification code. Empty for aggregates
+    ja: 国連の中央生産物分類（CPC）のコード。合計と林産物は空
+    en: Central Product Classification code. Empty for aggregates and forest products
 - name: is_aggregate
   title:
     ja: 合計か
     en: Is an aggregate
   description:
-    ja: 複数の品目の合計なら true
-    en: True when the item adds up several items
+    ja: 複数の品目の合計なら true。林産物は空
+    en: True when the item adds up several items. Empty for forest products
 - name: has_production
   title:
     ja: 生産の値があるか
@@ -62,3 +65,7 @@ columns:
   title:
     ja: 貿易の値があるか
     en: Has trade data
+- name: has_forestry
+  title:
+    ja: 林産物の値があるか
+    en: Has forestry data
