@@ -8,6 +8,5 @@ select
         when 'Algae (Aquatic plants)' then 'algae'
         when 'Other aquatic animals & products' then 'other'
     end as yearbook_group,
-    "CPC_Class_En" as cpc_class_name,
-    "3A_Code" in (select species_code from {{ ref('stg_fish_production') }}) as has_production
+    "CPC_Class_En" as cpc_class_name
 from {{ ref('raw_species') }}

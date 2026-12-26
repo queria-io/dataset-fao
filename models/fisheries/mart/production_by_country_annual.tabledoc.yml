@@ -139,7 +139,7 @@ columns:
     ja: 生産量の種類
     en: Production status
   description:
-    ja: official は公式の値、imputed は FAO の補完、estimated は推計、provisional は暫定、external はほかの国際機関の値、negligible は 0 より大きく 0.5 未満、suppressed は非公表
+    ja: official=公式、imputed=補完、estimated=推計、provisional=暫定、external=国際機関、negligible= 0.5 未満、suppressed=非公表
     en: official, imputed (filled in by FAO), estimated, provisional, external (from another international organization), negligible (above zero but below 0.5) or suppressed (not published)
   dimension: categorical
 - name: value_usd
