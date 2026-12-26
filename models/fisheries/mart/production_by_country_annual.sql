@@ -1,3 +1,4 @@
+-- 国の名前は code.areas にそろえ、FAOSTAT に無い国・地域だけ FishStat の名前を使う
 with v as (
     select
         species_code,
@@ -19,7 +20,7 @@ select
     s.species_name,
     s.scientific_name,
     v.m49_code,
-    c.area_name,
+    coalesce(a.area_name, c.area_name) as area_name,
     c.area_type,
     c.country_code,
     c.iso2_code,
@@ -36,5 +37,6 @@ select
 from v
 inner join {{ ref('stg_species') }} as s using (species_code)
 inner join {{ ref('stg_fishing_countries') }} as c using (m49_code)
+left join {{ ref('areas') }} as a using (m49_code)
 inner join {{ ref('stg_water_areas') }} as w using (water_area_code)
 order by v.species_code, v.m49_code, v.production_source, v.water_area_code, v.year

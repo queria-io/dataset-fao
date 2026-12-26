@@ -9,4 +9,4 @@ select 'forestry', count(*) from {{ ref('stg_forestry') }} where measure is null
 union all
 select 'fisheries', count(*) from {{ ref('stg_fish_production') }} where measure is null or production_source is null or status is null or (value is null) <> (status in ('suppressed', 'missing')) having count(*) > 0
 union all
-select 'species', count(*) from {{ ref('stg_species') }} where scientific_name is null or (yearbook_group is null and has_production) having count(*) > 0
+select 'species', count(*) from {{ ref('species') }} where scientific_name is null or (yearbook_group is null and has_production) having count(*) > 0
