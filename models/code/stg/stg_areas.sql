@@ -24,6 +24,7 @@ select
     area_code,
     area_name,
     case when "UN_Code" is null then 'aggregate' when "Name_En" like '%[former]' then 'former_country' else 'country' end as area_type,
+    "ISO3_Code" as iso3_code,
     "ISO3_Code" as country_code,
     "ISO2_Code" as iso2_code,
     m49_code,

@@ -27,7 +27,7 @@ LIMIT 10;
 ```sql
 SELECT year, production_source, sum(production_t) AS production_t, sum(value_usd) AS value_usd
 FROM fao.fisheries.production_by_country_annual
-WHERE species_code = 'REV' AND country_code = 'JPN' AND year >= 2015
+WHERE species_code = 'REV' AND iso3_code = 'JPN' AND year >= 2015
 GROUP BY ALL
 ORDER BY year, production_source;
 ```
