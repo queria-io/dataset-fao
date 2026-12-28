@@ -46,7 +46,6 @@
     a.area_name,
     a.area_type,
     a.iso3_code,
-    a.country_code,
     a.iso2_code
 {% endmacro %}
 
