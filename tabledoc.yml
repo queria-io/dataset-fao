@@ -13,27 +13,50 @@ description:
 
     The sources are FAOSTAT and FishStat, by the Food and Agriculture Organization of the United Nations (FAO). The license is CC BY 4.0 with FAO's Statistical Database Terms of Use, which do not allow use in the promotion of a company, product or service, or any suggestion that FAO endorses one. Cite as "FAO. [Year of last update]. FAOSTAT: [Name of dataset]. [Accessed on [date]]. [URL] Licence: CC-BY-4.0." For fisheries, write FishStat instead of FAOSTAT. Columns are renamed, tables are reshaped, and units of animal numbers and values are unified, and values not published in FishStat are left empty. FAO did not take part in making this dataset.
 topics:
-  - 国際比較
-  - 海外
-  - 農業
-  - 農産物
-  - 野菜
-  - 果物
-  - 穀物
-  - 畜産
-  - 食料
-  - 漁業
-  - 養殖
-  - 水産物
-  - 魚
-  - 林業
-  - 木材
-  - 紙
-  - 生産者価格
-  - 貿易
-  - FAO
-  - FAOSTAT
-  - FishStat
+  ja:
+    - 国際比較
+    - 海外
+    - 農業
+    - 農産物
+    - 野菜
+    - 果物
+    - 穀物
+    - 畜産
+    - 食料
+    - 漁業
+    - 養殖
+    - 水産物
+    - 魚
+    - 林業
+    - 木材
+    - 紙
+    - 生産者価格
+    - 貿易
+    - FAO
+    - FAOSTAT
+    - FishStat
+  en:
+    - international comparison
+    - overseas
+    - agriculture
+    - crops
+    - vegetables
+    - fruit
+    - cereals
+    - livestock
+    - food
+    - fisheries
+    - aquaculture
+    - fishery products
+    - fish
+    - forestry
+    - wood
+    - paper
+    - producer prices
+    - trade
+    - FAO
+    - FAOSTAT
+    - FishStat
 language: en
 spatial_coverage: ["001"]
 
