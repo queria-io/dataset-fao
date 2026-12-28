@@ -23,7 +23,6 @@ select
     coalesce(a.area_name, c.area_name) as area_name,
     c.area_type,
     c.iso3_code,
-    c.iso3_code as country_code,
     c.iso2_code,
     v.water_area_code,
     w.water_area_name,
