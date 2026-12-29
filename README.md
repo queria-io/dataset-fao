@@ -20,13 +20,13 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| [`agriculture.crop_production_by_country_annual`](models/agriculture/mart/crop_production_by_country_annual.md) | 農作物の生産量・収穫面積・収量 |
+| [`agriculture.crop_production_by_country_annual`](models/agriculture/mart/crop_production_by_country_annual.fdl.md) | 農作物の生産量・収穫面積・収量 |
 | `agriculture.livestock_and_processed_production_by_country_annual` | 家畜の頭数、肉・乳・卵、植物油や砂糖などの加工品 |
 | `agriculture.producer_prices_by_country_annual` | 年ごとの生産者価格と指数 |
 | `agriculture.producer_prices_by_country_monthly` | 月ごとの生産者価格 |
 | `agriculture.trade_by_country_annual` | 輸入・輸出の量と金額 |
-| [`fisheries.production_by_country_annual`](models/fisheries/mart/production_by_country_annual.md) | 魚種別・水域別の漁獲量と、養殖の生産量・生産額 |
-| [`forestry.production_and_trade_by_country_annual`](models/forestry/mart/production_and_trade_by_country_annual.md) | 丸太・製材・木炭・紙などの生産量と輸出入 |
+| [`fisheries.production_by_country_annual`](models/fisheries/mart/production_by_country_annual.fdl.md) | 魚種別・水域別の漁獲量と、養殖の生産量・生産額 |
+| [`forestry.production_and_trade_by_country_annual`](models/forestry/mart/production_and_trade_by_country_annual.fdl.md) | 丸太・製材・木炭・紙などの生産量と輸出入 |
 | `code.areas` | 国・地域の一覧 |
 | `code.items` | 品目の一覧 |
 | `code.species` | 魚種の一覧 |

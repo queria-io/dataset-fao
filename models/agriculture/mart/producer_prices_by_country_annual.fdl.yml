@@ -1,23 +1,25 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: agriculture.producer_prices_by_country_annual
 title:
-  ja: 国別の農産物の月ごとの生産者価格
-  en: Producer prices by country, monthly
+  ja: 国別の農産物の生産者価格
+  en: Producer prices by country, annual
 description:
   ja: |-
-    農家が最初に売るときに受け取る月ごとの価格です。1 行が 1 品目の 1 国の 1 か月です。
+    農家が最初に売るときに受け取る価格と、その指数です。1 行が 1 品目の 1 国の 1 年です。
 
-    - 価格は自国通貨だけです。国どうしは年ごとのテーブルの price_usd_per_t で比べます
-    - 月ごとの値を出していない国があります
+    - 国どうしを比べるときは price_usd_per_t、1 つの国の動きを見るときは price_slc_per_t か price_index を使います
+    - price_lcu_per_t はその年の通貨のままです。通貨が変わった国では、前後の年を比べられません
+    - 指数だけがある年と品目があり、その行の価格は空です
   en: |-
-    Monthly prices that farmers receive at the first point of sale. One row is one item, one country and one month.
+    Prices that farmers receive at the first point of sale, and their index. One row is one item, one country and one year.
 
-    - Prices are in local currency only. To compare countries, use price_usd_per_t in the annual table
-    - Some countries do not report monthly prices
+    - Use price_usd_per_t to compare countries, and price_slc_per_t or price_index to follow one country over time
+    - price_lcu_per_t is in the currency of that year. Years before and after a change of currency cannot be compared
+    - Some years and items have only the index. Their prices are empty
 primary_key:
 - item_code
 - area_code
 - year
-- month
 sources:
 - producer-prices
 - fish-production
@@ -84,10 +86,13 @@ columns:
   title:
     ja: 年
     en: Year
-- name: month
+- name: price_usd_per_t
   title:
-    ja: 月
-    en: Month
+    ja: 米ドルの価格
+    en: Price in US dollars
+  description:
+    ja: 1 トンあたり米ドル
+    en: US dollars per tonne
 - name: price_lcu_per_t
   title:
     ja: 自国通貨の価格
@@ -95,6 +100,20 @@ columns:
   description:
     ja: 1 トンあたり。その年の自国通貨
     en: Per tonne, in the local currency of that year
+- name: price_slc_per_t
+  title:
+    ja: 今の通貨にそろえた価格
+    en: Price in standardized currency
+  description:
+    ja: 1 トンあたり。全部の年を 1 つの通貨（ふつうは最新の年の通貨）にそろえた値
+    en: Per tonne, with all years in one currency, normally that of the most recent year
+- name: price_index
+  title:
+    ja: 生産者価格指数
+    en: Producer price index
+  description:
+    ja: 2014〜2016 年の平均が 100
+    en: 2014-2016 average = 100
 - name: price_status
   title:
     ja: 価格の種類
@@ -102,6 +121,14 @@ columns:
   description:
     ja: official は公式の値、estimated は推計、imputed は補完、external はほかの機関の値、series_break は前の年とつながらない値
     en: official, estimated, imputed (filled in by FAO), external (from another organization) or series_break (not comparable with earlier years)
+  dimension: categorical
+- name: price_index_status
+  title:
+    ja: 指数の種類
+    en: Index status
+  description:
+    ja: official・estimated・imputed のどれか。ほとんどが estimated
+    en: official, estimated or imputed. Almost all are estimated
   dimension: categorical
 - name: source_url
   title:

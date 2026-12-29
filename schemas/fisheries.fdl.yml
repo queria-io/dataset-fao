@@ -1,0 +1,8 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: fisheries
+title:
+  ja: 漁業・養殖業
+  en: Fisheries and aquaculture
+description:
+  ja: 魚種別の漁獲量と、養殖の生産量・生産額
+  en: Capture production, and quantity and value of aquaculture production, by species

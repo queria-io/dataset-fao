@@ -1,0 +1,9 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: forestry
+title:
+  ja: 林業
+  en: Forestry
+description:
+  ja: 丸太・製材・木質パネル・木炭・パルプ・紙の生産量と輸出入
+  en: Production and trade of roundwood, sawnwood, wood-based panels, charcoal, pulp
+    and paper
