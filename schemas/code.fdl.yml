@@ -1,0 +1,9 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: code
+title:
+  ja: コードの一覧
+  en: Code lists
+description:
+  ja: 国・地域、品目、魚種、水域、収録した統計の一覧
+  en: Lists of countries and areas, items, aquatic species, fishing areas and statistics
+    included

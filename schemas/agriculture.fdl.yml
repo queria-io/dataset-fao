@@ -1,0 +1,8 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: agriculture
+title:
+  ja: 農産物
+  en: Agriculture
+description:
+  ja: 農作物と畜産物の生産・生産者価格・輸出入
+  en: Production, producer prices and trade of crops and livestock products
