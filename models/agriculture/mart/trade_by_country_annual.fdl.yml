@@ -107,6 +107,13 @@ columns:
   description:
     ja: 米ドル
     en: US dollars
+- name: import_value_constant_usd
+  title:
+    ja: 輸入額（2014〜2016年固定価格）
+    en: Import value at constant 2014–2016 prices
+  description:
+    ja: 2014〜2016年の価格で表した米ドル
+    en: US dollars at 2014–2016 prices
 - name: export_quantity_t
   title:
     ja: 輸出量
@@ -128,37 +135,60 @@ columns:
   description:
     ja: 米ドル
     en: US dollars
+- name: export_value_constant_usd
+  title:
+    ja: 輸出額（2014〜2016年固定価格）
+    en: Export value at constant 2014–2016 prices
+  description:
+    ja: 2014〜2016年の価格で表した米ドル
+    en: US dollars at 2014–2016 prices
 - name: import_quantity_status
   title:
     ja: 輸入量の種類
     en: Import quantity status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値
-    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) or external (from another organization)
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
   dimension: categorical
 - name: import_value_status
   title:
     ja: 輸入額の種類
     en: Import value status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値
-    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) or external (from another organization)
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
+  dimension: categorical
+- name: import_value_constant_status
+  title:
+    ja: 輸入額（2014〜2016年固定価格）の種類
+    en: Import value at constant 2014–2016 prices status
+  description:
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
   dimension: categorical
 - name: export_quantity_status
   title:
     ja: 輸出量の種類
     en: Export quantity status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値
-    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) or external (from another organization)
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
   dimension: categorical
 - name: export_value_status
   title:
     ja: 輸出額の種類
     en: Export value status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値
-    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) or external (from another organization)
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
+  dimension: categorical
+- name: export_value_constant_status
+  title:
+    ja: 輸出額（2014〜2016年固定価格）の種類
+    en: Export value at constant 2014–2016 prices status
+  description:
+    ja: official は公式の値、estimated は推計、imputed は補完、partner_estimate は相手国の統計からの推計、external はほかの機関の値、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), partner_estimate (estimated from trading partners) external (from another organization) or not_collected
   dimension: categorical
 - name: source_url
   title:

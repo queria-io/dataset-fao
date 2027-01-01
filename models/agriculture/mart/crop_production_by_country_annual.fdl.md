@@ -113,24 +113,24 @@ columns:
     ja: 生産量の種類
     en: Production status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし
-    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) or missing (no value)
+    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) missing (no value) or not_collected
   dimension: categorical
 - name: area_harvested_status
   title:
     ja: 収穫面積の種類
     en: Area harvested status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし
-    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) or missing (no value)
+    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) missing (no value) or not_collected
   dimension: categorical
 - name: yield_status
   title:
     ja: 収量の種類
     en: Yield status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし
-    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) or missing (no value)
+    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) missing (no value) or not_collected
   dimension: categorical
 - name: source_url
   title:

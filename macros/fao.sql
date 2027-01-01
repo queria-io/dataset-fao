@@ -1,6 +1,7 @@
 {# FAO の印を読める語に変える。知らない印は空になり、tests/no_null_columns.sql が止める #}
 {% macro status() %}
     case
+        when "Flag" = 'L' then 'not_collected'
         when "Flag" = 'X' and "Note" = 'Unofficial figure' then 'unofficial'
         when "Flag" = 'X' and "Note" = 'Estimated data using trading partners database' then 'partner_estimate'
         when "Flag" = 'X' and "Note" is null then 'external'

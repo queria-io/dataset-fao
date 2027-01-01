@@ -10,8 +10,8 @@ from (select count("Value") as n from {{ ref('raw_producer_prices') }}) as a,
 where a.n <> b.n
 union all
 select 'trade', a.n, b.n
-from (select count(*) as n from (select distinct item_code, area_code, year, measure, unit from {{ ref('stg_trade') }})) as a,
-    (select count(import_quantity_t) + count(import_quantity_head) + count(import_value_usd) + count(export_quantity_t) + count(export_quantity_head) + count(export_value_usd) as n from {{ ref('trade_by_country_annual') }}) as b
+from (select count(*) as n from (select distinct item_code, area_code, year, measure, unit from {{ ref('stg_trade') }} where value is not null)) as a,
+    (select count(import_quantity_t) + count(import_quantity_head) + count(import_value_usd) + count(export_quantity_t) + count(export_quantity_head) + count(export_value_usd) + count(import_value_constant_usd) + count(export_value_constant_usd) as n from {{ ref('trade_by_country_annual') }}) as b
 where a.n <> b.n
 union all
 select 'forestry', a.n, b.n
