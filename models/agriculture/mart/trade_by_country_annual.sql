@@ -8,13 +8,17 @@ with v as (
         {{ total_of('import_quantity', 't') }} as import_quantity_t,
         {{ total_of('import_quantity', 'head') }} as import_quantity_head,
         {{ total_of('import_value', 'usd') }} as import_value_usd,
+        {{ total_of('import_value_constant', 'usd') }} as import_value_constant_usd,
         {{ total_of('export_quantity', 't') }} as export_quantity_t,
         {{ total_of('export_quantity', 'head') }} as export_quantity_head,
         {{ total_of('export_value', 'usd') }} as export_value_usd,
+        {{ total_of('export_value_constant', 'usd') }} as export_value_constant_usd,
         max_by(status, unit) filter (measure = 'import_quantity') as import_quantity_status,
         {{ status_of('import_value') }} as import_value_status,
+        {{ status_of('import_value_constant') }} as import_value_constant_status,
         max_by(status, unit) filter (measure = 'export_quantity') as export_quantity_status,
-        {{ status_of('export_value') }} as export_value_status
+        {{ status_of('export_value') }} as export_value_status,
+        {{ status_of('export_value_constant') }} as export_value_constant_status
     from {{ ref('stg_trade') }}
     group by all
 )

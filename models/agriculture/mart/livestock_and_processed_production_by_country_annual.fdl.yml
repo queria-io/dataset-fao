@@ -113,8 +113,8 @@ columns:
     ja: 値の種類
     en: Status
   description:
-    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし
-    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) or missing (no value)
+    ja: official は公式の値、estimated は推計、imputed は補完、unofficial は非公式の値、external はほかの機関の値、missing は値なし、not_collected は未収集
+    en: official, estimated, imputed (filled in by FAO), unofficial, external (from another organization) missing (no value) or not_collected
   dimension: categorical
 - name: source_url
   title:
